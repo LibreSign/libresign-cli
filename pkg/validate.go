@@ -1,6 +1,7 @@
 package pkg
 
 import (
+	"context"
 	"errors"
 
 	"github.com/pdfcpu/pdfcpu/pkg/api"
@@ -13,5 +14,5 @@ func ValidatePDFFile(fileName string) error {
 		return ErrEmptyFileName
 	}
 
-	return api.ValidateFile(fileName, nil)
+	return api.ValidateFile(context.Background(), fileName, nil, nil)
 }

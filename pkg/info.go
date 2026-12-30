@@ -1,8 +1,10 @@
 package pkg
 
 import (
+	"context"
+
 	"github.com/pdfcpu/pdfcpu/pkg/api"
-	"github.com/pdfcpu/pdfcpu/pkg/pdfcpu"
+	"github.com/pdfcpu/pdfcpu/pkg/pdfcpu/model"
 )
 
 type PageInfo struct {
@@ -21,7 +23,7 @@ func GetInfoFromPDFFile(fileName string) (info PDFInfo, err error) {
 		return info, ErrEmptyFileName
 	}
 
-	ctx, err := api.ReadContextFile(fileName)
+	ctx, err := api.ReadContextFile(context.Background(), fileName)
 
 	if err != nil {
 		return info, err
@@ -33,7 +35,7 @@ func GetInfoFromPDFFile(fileName string) (info PDFInfo, err error) {
 		return info, err
 	}
 
-	pages, err := ctx.PageBoundaries()
+	pages, err := ctx.PageBoundaries(context.Background(), nil)
 
 	list := make([]PageInfo, len(pages))
 
@@ -46,7 +48,7 @@ func GetInfoFromPDFFile(fileName string) (info PDFInfo, err error) {
 	return info, err
 }
 
-func extractPageInfo(pb pdfcpu.PageBoundaries) PageInfo {
+func extractPageInfo(pb model.PageBoundaries) PageInfo {
 	dt := pb.CropBox().Dimensions()
 
 	or := "portrait"
